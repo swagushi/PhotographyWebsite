@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nidz Clickz — Creative Photography & Film</title>
+  <meta name="description" content="Premium photography and videography. Portraits, cars, events, lifestyle, street and commercial content. Capturing moments that tell stories." />
+  <meta property="og:title" content="Nidz Clickz — Creative Photography & Film" />
+  <meta property="og:description" content="Capturing moments that tell stories." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & RESET
+    ============================================================ */
+    :root {
+      --black:    #080808;
+      --off-black: #111111;
+      --charcoal: #1a1a1a;
+      --mid:      #3a3a3a;
+      --smoke:    #888888;
+      --silver:   #c0c0c0;
+      --off-white:#f0ede8;
+      --white:    #ffffff;
+      --gold:     #c9a96e;
+      --gold-dim: #8a6e42;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-ui:      'Syne', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-inout:    cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--black);
+      color: var(--off-white);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { border: none; background: none; cursor: none; font-family: inherit; }
+
+    /* ============================================================
+       CUSTOM CURSOR
+    ============================================================ */
+    #cursor-dot {
+      position: fixed; top: 0; left: 0; z-index: 9999;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, opacity 0.3s;
+    }
+    #cursor-ring {
+      position: fixed; top: 0; left: 0; z-index: 9998;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(201,169,110,0.5);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: transform 0.4s var(--ease-out-expo), width 0.3s, height 0.3s, border-color 0.3s;
+    }
+    body:has(a:hover) #cursor-ring,
+    body:has(button:hover) #cursor-ring {
+      width: 56px; height: 56px;
+      border-color: var(--gold);
+    }
+
+    /* ============================================================
+       LOADER
+    ============================================================ */
+    #loader {
+      position: fixed; inset: 0; z-index: 10000;
+      background: var(--black);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      transition: opacity 0.8s var(--ease-inout), visibility 0.8s;
+    }
+    #loader.gone { opacity: 0; visibility: hidden; }
+    .loader-logo {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 8vw, 5rem);
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      color: var(--white);
+      overflow: hidden;
+    }
+    .loader-logo span { display: inline-block; animation: slideUp 1.2s var(--ease-out-expo) forwards; opacity: 0; }
+    .loader-logo span:nth-child(2) { animation-delay: 0.1s; }
+    .loader-logo span:nth-child(3) { animation-delay: 0.2s; }
+    .loader-logo span:nth-child(4) { animation-delay: 0.3s; }
+    .loader-logo span:nth-child(5) { animation-delay: 0.4s; }
+    .loader-logo span:nth-child(6) { animation-delay: 0.5s; }
+    .loader-logo span:nth-child(7) { animation-delay: 0.6s; }
+    .loader-logo span:nth-child(8) { animation-delay: 0.7s; }
+    .loader-logo span:nth-child(9) { animation-delay: 0.8s; }
+    .loader-bar {
+      width: 120px; height: 1px;
+      background: var(--charcoal);
+      margin-top: 2rem; overflow: hidden;
+    }
+    .loader-bar-fill {
+      height: 100%; background: var(--gold);
+      animation: loadFill 2s var(--ease-inout) forwards;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+    @keyframes loadFill {
+      from { width: 0; }
+      to   { width: 100%; }
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1.5rem 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.5s, padding 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(8,8,8,0.92);
+      backdrop-filter: blur(20px) saturate(180%);
+      padding: 1rem 4rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .nav-logo em { color: var(--gold); font-style: normal; }
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none;
+      font-family: var(--font-ui); font-size: 0.7rem;
+      font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .nav-links a {
+      color: var(--silver); position: relative;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 1px; background: var(--gold);
+      transition: width 0.4s var(--ease-out-expo);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      font-family: var(--font-ui); font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 0.6rem 1.5rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      transition: background 0.3s, color 0.3s;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--black); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: none; }
+    .hamburger span { display: block; width: 24px; height: 1px; background: var(--white); transition: 0.3s; }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      position: relative; height: 100vh; min-height: 600px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-slides { position: absolute; inset: 0; }
+    .hero-slide {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      opacity: 0; transition: opacity 1.8s ease;
+      transform: scale(1.05);
+      animation: kenBurns 8s ease forwards;
+    }
+    .hero-slide.active { opacity: 1; }
+    @keyframes kenBurns {
+      from { transform: scale(1.08); }
+      to   { transform: scale(1.0); }
+    }
+    /* Gradient overlays for cinematic feel */
+    .hero-slide::after {
+      content: ''; position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(8,8,8,0.3) 0%, transparent 40%, transparent 60%, rgba(8,8,8,0.8) 100%),
+        linear-gradient(to right, rgba(8,8,8,0.4) 0%, transparent 60%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center;
+      padding: 0 2rem;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-ui); font-size: 0.65rem; font-weight: 500;
+      letter-spacing: 0.5em; text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 1s var(--ease-out-expo) 2.2s forwards;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 10vw, 9rem);
+      font-weight: 300; line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 1.2s var(--ease-out-expo) 2.4s forwards;
+    }
+    .hero-title em { font-style: italic; color: var(--off-white); }
+    .hero-sub {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-weight: 300; font-style: italic;
+      color: var(--silver); letter-spacing: 0.05em;
+      margin-bottom: 3rem;
+      opacity: 0; animation: fadeUp 1s var(--ease-out-expo) 2.6s forwards;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 1s var(--ease-out-expo) 2.8s forwards;
+    }
+    .btn-primary {
+      font-family: var(--font-ui); font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      background: var(--gold);
+      color: var(--black);
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--white); transform: translateY(-1px); }
+    .btn-outline {
+      font-family: var(--font-ui); font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      border: 1px solid rgba(255,255,255,0.4);
+      color: var(--white);
+      transition: border-color 0.3s, background 0.3s, transform 0.2s;
+    }
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-1px);
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      opacity: 0; animation: fadeUp 1s var(--ease-out-expo) 3.2s forwards;
+    }
+    .hero-scroll span {
+      font-family: var(--font-ui); font-size: 0.6rem;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--smoke);
+    }
+    .scroll-line {
+      width: 1px; height: 50px; background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50%       { transform: scaleY(0.5); opacity: 0.4; }
+    }
+    .slide-indicators {
+      position: absolute; bottom: 2.5rem; right: 4rem; z-index: 2;
+      display: flex; gap: 0.5rem;
+    }
+    .slide-dot {
+      width: 20px; height: 1px; background: rgba(255,255,255,0.3);
+      transition: background 0.3s, width 0.4s var(--ease-out-expo);
+      cursor: none;
+    }
+    .slide-dot.active { width: 40px; background: var(--gold); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       SECTION SHARED
+    ============================================================ */
+    section { padding: 8rem 0; }
+    .section-inner { max-width: 1400px; margin: 0 auto; padding: 0 4rem; }
+    .section-label {
+      font-family: var(--font-ui); font-size: 0.6rem; font-weight: 600;
+      letter-spacing: 0.5em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .section-label::before {
+      content: ''; display: block; width: 32px; height: 1px; background: var(--gold);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 300; line-height: 1.05; letter-spacing: -0.02em;
+      color: var(--white);
+    }
+    .section-title em { font-style: italic; color: var(--silver); }
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    #about { background: var(--off-black); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: center;
+    }
+    .about-image-wrap {
+      position: relative; aspect-ratio: 3/4; overflow: hidden;
+    }
+    .about-image-wrap::before {
+      content: ''; position: absolute;
+      top: -1.5rem; left: -1.5rem; right: 1.5rem; bottom: 1.5rem;
+      border: 1px solid var(--gold-dim); z-index: 0;
+      pointer-events: none;
+    }
+    .about-img {
+      width: 100%; height: 100%; object-fit: cover;
+      position: relative; z-index: 1;
+      filter: grayscale(30%) contrast(1.05);
+      transition: filter 0.5s, transform 0.8s var(--ease-out-expo);
+    }
+    .about-image-wrap:hover .about-img { filter: grayscale(0%); transform: scale(1.02); }
+    .about-text { padding-left: 2rem; }
+    .about-bio {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+      font-weight: 300; line-height: 1.8;
+      color: var(--silver); margin: 2rem 0;
+    }
+    .about-bio strong { color: var(--off-white); font-weight: 400; }
+    .specialties {
+      display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2.5rem;
+    }
+    .specialty-tag {
+      font-family: var(--font-ui); font-size: 0.6rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--mid);
+      color: var(--smoke);
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .specialty-tag:hover { border-color: var(--gold); color: var(--gold); }
+    .about-stats {
+      display: flex; gap: 3rem; margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--charcoal);
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 3rem; font-weight: 300; line-height: 1;
+      color: var(--white);
+    }
+    .stat-label {
+      font-family: var(--font-ui); font-size: 0.6rem; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--smoke); margin-top: 0.3rem;
+    }
+
+    /* ============================================================
+       GALLERY
+    ============================================================ */
+    #gallery { background: var(--black); }
+    .gallery-filters {
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+      margin: 3rem 0 2.5rem;
+    }
+    .filter-btn {
+      font-family: var(--font-ui); font-size: 0.65rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 0.6rem 1.4rem;
+      border: 1px solid var(--charcoal);
+      color: var(--smoke);
+      transition: all 0.3s;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--gold); border-color: var(--gold);
+      color: var(--black);
+    }
+    .gallery-grid {
+      columns: 3; column-gap: 12px;
+    }
+    .gallery-item {
+      break-inside: avoid; margin-bottom: 12px;
+      overflow: hidden; position: relative;
+      cursor: none;
+      background: var(--charcoal);
+    }
+    .gallery-item img {
+      width: 100%; display: block;
+      transition: transform 0.8s var(--ease-out-expo), filter 0.5s;
+      filter: grayscale(20%);
+    }
+    .gallery-item:hover img { transform: scale(1.04); filter: grayscale(0%); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: rgba(8,8,8,0);
+      transition: background 0.4s;
+      display: flex; align-items: flex-end; padding: 1.5rem;
+    }
+    .gallery-item:hover .gallery-overlay { background: rgba(8,8,8,0.4); }
+    .gallery-caption {
+      font-family: var(--font-ui); font-size: 0.6rem; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--white); opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .gallery-item:hover .gallery-caption { opacity: 1; transform: none; }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed; inset: 0; z-index: 5000;
+      background: rgba(8,8,8,0.97);
+      backdrop-filter: blur(20px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.4s, visibility 0.4s;
+    }
+    #lightbox.open { opacity: 1; visibility: visible; }
+    #lightbox img {
+      max-width: 90vw; max-height: 90vh;
+      object-fit: contain;
+      box-shadow: 0 0 120px rgba(0,0,0,0.8);
+    }
+    .lb-close {
+      position: absolute; top: 2rem; right: 2rem;
+      font-family: var(--font-ui); font-size: 0.65rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--smoke); padding: 0.5rem;
+      transition: color 0.3s;
+    }
+    .lb-close:hover { color: var(--white); }
+    .lb-prev, .lb-next {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      font-size: 2rem; color: var(--smoke);
+      padding: 1rem; transition: color 0.3s;
+    }
+    .lb-prev { left: 1rem; }
+    .lb-next { right: 1rem; }
+    .lb-prev:hover, .lb-next:hover { color: var(--gold); }
+
+    /* Instagram notice */
+    .ig-notice {
+      margin-top: 3rem; padding: 1.5rem 2rem;
+      border: 1px solid var(--charcoal);
+      border-left: 3px solid var(--gold);
+      background: var(--off-black);
+    }
+    .ig-notice p {
+      font-family: var(--font-body); font-size: 0.85rem;
+      color: var(--smoke); line-height: 1.7;
+    }
+    .ig-notice strong { color: var(--off-white); }
+    .ig-notice code {
+      font-family: 'Courier New', monospace; font-size: 0.8rem;
+      color: var(--gold); background: var(--black);
+      padding: 0.1rem 0.4rem;
+    }
+
+    /* ============================================================
+       PRICING
+    ============================================================ */
+    #pricing { background: var(--off-black); }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem; margin-top: 4rem;
+    }
+    .pricing-card {
+      padding: 2.5rem 2rem;
+      border: 1px solid var(--charcoal);
+      position: relative; overflow: hidden;
+      transition: border-color 0.4s, transform 0.3s;
+    }
+    .pricing-card:hover { border-color: var(--gold-dim); transform: translateY(-4px); }
+    .pricing-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(201,169,110,0.06) 0%, transparent 60%);
+    }
+    .pricing-card.featured::before {
+      content: 'POPULAR'; position: absolute; top: 1.2rem; right: -2rem;
+      font-family: var(--font-ui); font-size: 0.55rem; font-weight: 600;
+      letter-spacing: 0.2em; color: var(--black);
+      background: var(--gold); padding: 0.3rem 3rem;
+      transform: rotate(35deg); transform-origin: center;
+    }
+    .pricing-tier {
+      font-family: var(--font-ui); font-size: 0.6rem; font-weight: 600;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .pricing-name {
+      font-family: var(--font-display);
+      font-size: 1.8rem; font-weight: 300;
+      color: var(--white); margin-bottom: 0.5rem;
+    }
+    .pricing-price {
+      font-family: var(--font-display);
+      font-size: 3rem; font-weight: 300;
+      color: var(--white); line-height: 1;
+      margin: 1.5rem 0 0.3rem;
+    }
+    .pricing-price span { font-size: 1.2rem; }
+    .pricing-from {
+      font-family: var(--font-ui); font-size: 0.6rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--smoke); margin-bottom: 2rem;
+    }
+    .pricing-divider { height: 1px; background: var(--charcoal); margin-bottom: 1.5rem; }
+    .pricing-features { list-style: none; }
+    .pricing-features li {
+      font-family: var(--font-body); font-size: 0.85rem;
+      color: var(--smoke); padding: 0.45rem 0;
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .pricing-features li::before {
+      content: '—'; color: var(--gold); flex-shrink: 0; font-size: 0.75rem; margin-top: 1px;
+    }
+    .pricing-cta {
+      display: block; margin-top: 2rem; padding: 0.8rem;
+      text-align: center;
+      font-family: var(--font-ui); font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      border: 1px solid var(--mid); color: var(--smoke);
+      transition: all 0.3s;
+    }
+    .pricing-cta:hover { border-color: var(--gold); color: var(--gold); }
+    .pricing-card.featured .pricing-cta {
+      background: var(--gold); border-color: var(--gold); color: var(--black);
+    }
+    .pricing-card.featured .pricing-cta:hover { background: var(--white); border-color: var(--white); }
+    .pricing-note {
+      text-align: center; margin-top: 3rem;
+      font-family: var(--font-display); font-size: 1.2rem; font-style: italic;
+      color: var(--smoke);
+    }
+    .pricing-note a { color: var(--gold); border-bottom: 1px solid var(--gold-dim); transition: color 0.3s; }
+    .pricing-note a:hover { color: var(--white); }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    #testimonials { background: var(--black); overflow: hidden; }
+    .testimonials-track {
+      display: flex; gap: 2rem;
+      animation: marquee 30s linear infinite;
+      width: max-content;
+    }
+    #testimonials:hover .testimonials-track { animation-play-state: paused; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .testimonial-card {
+      flex-shrink: 0; width: 380px;
+      padding: 2.5rem;
+      border: 1px solid var(--charcoal);
+      background: var(--off-black);
+    }
+    .testimonial-stars {
+      color: var(--gold); font-size: 0.85rem; letter-spacing: 0.1em;
+      margin-bottom: 1.2rem;
+    }
+    .testimonial-text {
+      font-family: var(--font-display);
+      font-size: 1.05rem; font-weight: 300; font-style: italic;
+      color: var(--silver); line-height: 1.7; margin-bottom: 1.5rem;
+    }
+    .testimonial-author {
+      font-family: var(--font-ui); font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase; color: var(--smoke);
+    }
+    .testimonial-role { color: var(--gold); }
+
+    /* ============================================================
+       CONTACT
+    ============================================================ */
+    #contact { background: var(--off-black); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: start;
+    }
+    .contact-info { padding-right: 2rem; }
+    .contact-intro {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 300; font-style: italic;
+      color: var(--smoke); line-height: 1.8; margin: 1.5rem 0 3rem;
+    }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 1.2rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--charcoal);
+    }
+    .contact-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      border: 1px solid var(--charcoal);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 0.85rem;
+    }
+    .contact-detail-label {
+      font-family: var(--font-ui); font-size: 0.55rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--smoke); margin-bottom: 0.2rem;
+    }
+    .contact-detail-val {
+      font-family: var(--font-body); font-size: 0.9rem; color: var(--off-white);
+      transition: color 0.3s;
+    }
+    .contact-detail-val:hover { color: var(--gold); }
+    .social-row {
+      display: flex; gap: 1rem; margin-top: 2.5rem;
+    }
+    .social-link {
+      width: 44px; height: 44px;
+      border: 1px solid var(--charcoal);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--smoke); font-size: 0.9rem;
+      transition: border-color 0.3s, color 0.3s, background 0.3s;
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Contact Form */
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-label {
+      font-family: var(--font-ui); font-size: 0.6rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--smoke);
+    }
+    .form-input, .form-select, .form-textarea {
+      background: var(--charcoal);
+      border: 1px solid var(--mid);
+      color: var(--off-white);
+      font-family: var(--font-body); font-size: 0.9rem;
+      padding: 0.85rem 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+      width: 100%;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-textarea { resize: vertical; min-height: 130px; }
+    .form-select option { background: var(--charcoal); }
+    .form-submit {
+      font-family: var(--font-ui); font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 1.1rem 3rem;
+      background: var(--gold); color: var(--black);
+      border: none; transition: background 0.3s, transform 0.2s;
+      align-self: flex-start;
+    }
+    .form-submit:hover { background: var(--white); transform: translateY(-1px); }
+    .form-success {
+      display: none; padding: 1rem 1.5rem;
+      border-left: 3px solid var(--gold);
+      background: rgba(201,169,110,0.06);
+      font-family: var(--font-body); font-size: 0.9rem; color: var(--silver);
+    }
+
+    /* ============================================================
+       FLOATING BOOK NOW
+    ============================================================ */
+    #book-now-float {
+      position: fixed; bottom: 2.5rem; right: 2.5rem; z-index: 900;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.5s, transform 0.5s;
+      pointer-events: none;
+    }
+    #book-now-float.show { opacity: 1; transform: none; pointer-events: auto; }
+    .book-float-btn {
+      font-family: var(--font-ui); font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 0.9rem 1.8rem;
+      background: var(--gold); color: var(--black);
+      box-shadow: 0 8px 32px rgba(201,169,110,0.35);
+      transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+    }
+    .book-float-btn:hover {
+      background: var(--white);
+      box-shadow: 0 12px 40px rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--charcoal);
+      padding: 4rem 0 2rem;
+    }
+    .footer-inner {
+      max-width: 1400px; margin: 0 auto; padding: 0 4rem;
+    }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding-bottom: 3rem; border-bottom: 1px solid var(--charcoal);
+      flex-wrap: wrap; gap: 3rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 2rem; font-weight: 300; letter-spacing: 0.2em;
+      color: var(--white);
+    }
+    .footer-logo em { color: var(--gold); font-style: normal; }
+    .footer-tagline {
+      font-family: var(--font-display); font-style: italic;
+      font-size: 0.95rem; color: var(--smoke); margin-top: 0.5rem;
+    }
+    .footer-nav-col h4 {
+      font-family: var(--font-ui); font-size: 0.6rem; font-weight: 600;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.2rem;
+    }
+    .footer-nav-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-nav-col ul li a {
+      font-family: var(--font-body); font-size: 0.85rem; color: var(--smoke);
+      transition: color 0.3s;
+    }
+    .footer-nav-col ul li a:hover { color: var(--off-white); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 2rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy {
+      font-family: var(--font-body); font-size: 0.75rem; color: var(--mid);
+    }
+    .footer-social { display: flex; gap: 1.2rem; }
+    .footer-social a {
+      font-family: var(--font-ui); font-size: 0.6rem; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--mid); transition: color 0.3s;
+    }
+    .footer-social a:hover { color: var(--gold); }
+
+    /* ============================================================
+       MOBILE NAV OVERLAY
+    ============================================================ */
+    .mobile-nav {
+      position: fixed; inset: 0; z-index: 990;
+      background: var(--black);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2rem;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.4s, visibility 0.4s;
+    }
+    .mobile-nav.open { opacity: 1; visibility: visible; }
+    .mobile-nav a {
+      font-family: var(--font-display); font-size: 2.5rem; font-weight: 300;
+      color: var(--off-white); transition: color 0.3s;
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1200px) {
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 2rem; }
+      nav.scrolled { padding: 0.8rem 2rem; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .section-inner { padding: 0 2rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-text { padding-left: 0; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-info { padding-right: 0; }
+      .gallery-grid { columns: 2; }
+      .footer-top { flex-direction: column; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+      .gallery-grid { columns: 1; }
+      .about-stats { gap: 2rem; }
+      .hero-title { letter-spacing: -0.01em; }
+      .slide-indicators { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-logo">
+      <span>N</span><span>I</span><span>D</span><span>Z</span>
+     
+      <span>C</span><span>L</span><span>I</span><span>C</span><span>K</span><span>Z</span>
+    </div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#hero" onclick="closeMobile()">Home</a>
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#gallery" onclick="closeMobile()">Gallery</a>
+    <a href="#pricing" onclick="closeMobile()">Pricing</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Nidz <em></em> Clickz</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Book Now</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" role="dialog" aria-modal="true">
+    <button class="lb-close" onclick="closeLightbox()">Close ✕</button>
+    <button class="lb-prev" onclick="lbNav(-1)">‹</button>
+    <img id="lb-img" src="" alt="Gallery image" />
+    <button class="lb-next" onclick="lbNav(1)">›</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="hero-slides" id="heroSlides">
+      <!-- Slides generated via JS using Unsplash placeholder images -->
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Photography &amp; Film</p>
+      <h1 class="hero-title">Nidz<br><em>Clickz </em></h1>
+      <p class="hero-sub">Capturing moments that tell stories.</p>
+      <div class="hero-btns">
+        <a href="#gallery" class="btn-primary">View Gallery</a>
+        <a href="#contact" class="btn-outline">Contact Me</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+
+    <div class="slide-indicators" id="slideIndicators"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       ABOUT
+  ═══════════════════════════════════════════════ -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-image-wrap reveal">
+          <img class="about-img"
+            src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80&auto=format"
+            alt="Photographer portrait"
+            loading="lazy" />
+        </div>
+        <div class="about-text">
+          <p class="section-label reveal reveal-delay-1">About Me</p>
+          <h2 class="section-title reveal reveal-delay-2">
+            The Eye<br>Behind <em>the Lens</em>
+          </h2>
+          <p class="about-bio reveal reveal-delay-3">
+            I'm a <strong>freelance photographer and videographer</strong> based in Auckland,
+            with a passion for cinematic storytelling and light. Every frame is an
+            opportunity — to reveal character, to pause time, to say something
+            <strong>without a single word</strong>.
+          </p>
+          <p class="about-bio reveal reveal-delay-4" style="margin-top:0">
+            From the raw emotion of portrait sessions to the precision of commercial content,
+            I bring the same dedication to every project: <strong>intentional craft,
+            authentic vision</strong>.
+          </p>
+          <div class="specialties reveal reveal-delay-4">
+            <span class="specialty-tag">Portraits</span>
+            <span class="specialty-tag">Cars</span>
+            <span class="specialty-tag">Events</span>
+            <span class="specialty-tag">Lifestyle</span>
+            <span class="specialty-tag">Street</span>
+            <span class="specialty-tag">Commercial</span>
+            <span class="specialty-tag">Videography</span>
+          </div>
+          <div class="about-stats reveal reveal-delay-5">
+            <div>
+              <div class="stat-num">6+</div>
+              <div class="stat-label">Years Shooting</div>
+            </div>
+            <div>
+              <div class="stat-num">400+</div>
+              <div class="stat-label">Clients</div>
+            </div>
+            <div>
+              <div class="stat-num">12k+</div>
+              <div class="stat-label">Edits Delivered</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       GALLERY
+  ═══════════════════════════════════════════════ -->
+  <section id="gallery">
+    <div class="section-inner">
+      <p class="section-label reveal">Portfolio</p>
+      <h2 class="section-title reveal reveal-delay-1">Selected <em>Works</em></h2>
+
+      <div class="gallery-filters reveal reveal-delay-2" id="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="portraits">Portraits</button>
+        <button class="filter-btn" data-filter="cars">Cars</button>
+        <button class="filter-btn" data-filter="events">Events</button>
+        <button class="filter-btn" data-filter="travel">Travel</button>
+        <button class="filter-btn" data-filter="cinematic">Cinematic</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="ig-notice reveal" style="margin-top:3rem">
+        <p>
+          <strong>📸 Instagram Auto-Sync:</strong> This gallery is ready for live Instagram integration.
+          To connect, set your <code>INSTAGRAM_ACCESS_TOKEN</code> and call the
+          <code>GET /me/media</code> endpoint from the Meta Graph API.
+          See the <strong>SETUP GUIDE</strong> included in the download for full step-by-step
+          instructions covering token generation, webhook refresh, CDN caching, and rate-limit fallback.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       PRICING
+  ═══════════════════════════════════════════════ -->
+  <section id="pricing">
+    <div class="section-inner">
+      <p class="section-label reveal">Investment</p>
+      <h2 class="section-title reveal reveal-delay-1">Packages &amp;<br><em>Pricing</em></h2>
+
+      <div class="pricing-grid">
+
+        <div class="pricing-card reveal reveal-delay-1">
+          <div class="pricing-tier">Entry</div>
+          <div class="pricing-name">Basic Shoot</div>
+          <div class="pricing-price"><span>$</span>199</div>
+          <div class="pricing-from">Starting from</div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>1 Hour Session</li>
+            <li>1 Location</li>
+            <li>15 Edited Photos</li>
+            <li>Online Gallery Delivery</li>
+            <li>5–7 Day Turnaround</li>
+          </ul>
+          <a href="#contact" class="pricing-cta">Book Session</a>
+        </div>
+
+        <div class="pricing-card featured reveal reveal-delay-2">
+          <div class="pricing-tier">Signature</div>
+          <div class="pricing-name">Premium Shoot</div>
+          <div class="pricing-price"><span>$</span>449</div>
+          <div class="pricing-from">Starting from</div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>2–3 Hour Session</li>
+            <li>2 Locations</li>
+            <li>40+ Edited Photos</li>
+            <li>1 Short Cinematic Reel</li>
+            <li>3–5 Day Rush Delivery</li>
+            <li>Print-Ready Files Included</li>
+          </ul>
+          <a href="#contact" class="pricing-cta">Book Session</a>
+        </div>
+
+        <div class="pricing-card reveal reveal-delay-3">
+          <div class="pricing-tier">Full Day</div>
+          <div class="pricing-name">Event Coverage</div>
+          <div class="pricing-price"><span>$</span>899</div>
+          <div class="pricing-from">Starting from</div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>Up to 8 Hours</li>
+            <li>Full Event Coverage</li>
+            <li>100+ Edited Photos</li>
+            <li>Highlight Video Reel</li>
+            <li>7–10 Day Delivery</li>
+            <li>Second Shooter Option</li>
+          </ul>
+          <a href="#contact" class="pricing-cta">Book Session</a>
+        </div>
+
+        <div class="pricing-card reveal reveal-delay-4">
+          <div class="pricing-tier">Tailored</div>
+          <div class="pricing-name">Custom Package</div>
+          <div class="pricing-price" style="font-size:2rem;padding-top:0.4rem">Let's Talk</div>
+          <div class="pricing-from">Fully custom</div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>Commercial Content</li>
+            <li>Brand Campaigns</li>
+            <li>Automotive &amp; Product</li>
+            <li>Multi-Day Projects</li>
+            <li>Licensing Options</li>
+            <li>Flexible Deliverables</li>
+          </ul>
+          <a href="#contact" class="pricing-cta">Get a Quote</a>
+        </div>
+
+      </div>
+
+      <p class="pricing-note reveal" style="margin-top:3rem">
+        DM or <a href="#contact">contact me</a> for custom pricing, packages, and bookings.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       TESTIMONIALS
+  ═══════════════════════════════════════════════ -->
+  <section id="testimonials" style="padding:6rem 0">
+    <div class="section-inner" style="margin-bottom:3rem">
+      <p class="section-label reveal">Client Words</p>
+      <h2 class="section-title reveal reveal-delay-1">What They <em>Say</em></h2>
+    </div>
+
+    <div style="overflow:hidden">
+      <div class="testimonials-track" id="testimonialsTrack">
+        <!-- Duplicated for seamless loop — populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       CONTACT
+  ═══════════════════════════════════════════════ -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="section-label reveal">Get in Touch</p>
+          <h2 class="section-title reveal reveal-delay-1">Let's Create<br><em>Together</em></h2>
+          <p class="contact-intro reveal reveal-delay-2">
+            DM me for additional information, collaborations, or to discuss your next project.
+            I'd love to hear about your vision.
+          </p>
+
+          <div class="reveal reveal-delay-3">
+            <div class="contact-item">
+              <div class="contact-icon">✉</div>
+              <div>
+                <div class="contact-detail-label">Email</div>
+                <a href="mailto:hello@nidzclickz.co" class="contact-detail-val">hello@nidzclickz.co</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">☏</div>
+              <div>
+                <div class="contact-detail-label">Phone</div>
+                <a href="tel:+6421000000" class="contact-detail-val">+64 21 000 000</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">◎</div>
+              <div>
+                <div class="contact-detail-label">Location</div>
+                <div class="contact-detail-val">Auckland, New Zealand</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">𝕀</div>
+              <div>
+                <div class="contact-detail-label">Instagram</div>
+                <a href="https://www.instagram.com/nidzclickz._/" target="_blank" rel="noopener" class="contact-detail-val">@nidzclickz._</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-row reveal reveal-delay-4">
+            <a href="https://www.instagram.com/nidzclickz._/" target="_blank" rel="noopener" class="social-link" title="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+            </a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener" class="social-link" title="TikTok (Coming Soon)" style="opacity:0.4">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.3 6.3 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.42a8.16 8.16 0 004.77 1.52V7.48a4.85 4.85 0 01-1-.79z"/></svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="social-link" title="YouTube (Coming Soon)" style="opacity:0.4">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- FORM -->
+        <div class="reveal reveal-delay-2">
+          <form class="contact-form" id="contactForm" onsubmit="submitForm(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="fname">First Name</label>
+                <input class="form-input" type="text" id="fname" name="fname" placeholder="Alex" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lname">Last Name</label>
+                <input class="form-input" type="text" id="lname" name="lname" placeholder="Smith" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address</label>
+              <input class="form-input" type="email" id="email" name="email" placeholder="alex@email.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone (optional)</label>
+              <input class="form-input" type="tel" id="phone" name="phone" placeholder="+64 21 000 000" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="service">Service Interested In</label>
+              <select class="form-select" id="service" name="service">
+                <option value="">Select a service...</option>
+                <option>Portrait Session</option>
+                <option>Automotive / Cars</option>
+                <option>Event Coverage</option>
+                <option>Lifestyle / Fashion</option>
+                <option>Commercial Content</option>
+                <option>Videography</option>
+                <option>Custom Package</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="message">Tell Me About Your Project</label>
+              <textarea class="form-textarea" id="message" name="message" placeholder="Describe your vision, preferred dates, location ideas..."></textarea>
+            </div>
+            <button type="submit" class="form-submit">Send Inquiry ↗</button>
+            <div class="form-success" id="formSuccess">
+              ✓ Thank you! I'll be in touch within 24 hours.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo">Nidz <em></em> Clicks</div>
+          <div class="footer-tagline">Capturing moments that tell stories.</div>
+        </div>
+        <div class="footer-nav-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#pricing">Portrait Sessions</a></li>
+            <li><a href="#pricing">Automotive</a></li>
+            <li><a href="#pricing">Events</a></li>
+            <li><a href="#pricing">Commercial</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/nidzclickz._/" target="_blank">Instagram</a></li>
+            <li><a href="#">TikTok (soon)</a></li>
+            <li><a href="#">YouTube (soon)</a></li>
+            <li><a href="mailto:hello@email.co">Email</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2024 Nidz &amp; Clicks. All rights reserved. Auckland, New Zealand.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/nidzclickz._/" target="_blank">Instagram</a>
+          <a href="#">TikTok</a>
+          <a href="#">YouTube</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING CTA -->
+  <div id="book-now-float">
+    <a href="#contact" class="book-float-btn">Book Now ↗</a>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════════════ -->
+  <script>
+    /* ─────────────────────────────
+       CURSOR
+    ───────────────────────────── */
+    const dot  = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+    let mx = -100, my = -100, rx = -100, ry = -100;
+
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+    (function loop() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      dot.style.left  = mx + 'px';
+      dot.style.top   = my + 'px';
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(loop);
+    })();
+
+    /* ─────────────────────────────
+       LOADER
+    ───────────────────────────── */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('gone');
+        initHero();
+      }, 2400);
+    });
+
+    /* ─────────────────────────────
+       HERO SLIDESHOW
+    ───────────────────────────── */
+    const heroImages = [
+      { url: 'https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?w=1400&q=80&auto=format', cat: 'cinematic' },
+      { url: 'https://images.unsplash.com/photo-1519500099198-fd81846b8f03?w=1400&q=80&auto=format', cat: 'portraits' },
+      { url: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1400&q=80&auto=format', cat: 'cinematic' },
+      { url: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1400&q=80&auto=format', cat: 'cars' },
+      { url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=80&auto=format', cat: 'travel' },
+    ];
+
+    let currentSlide = 0;
+    let slides = [];
+
+    function initHero() {
+      const container  = document.getElementById('heroSlides');
+      const indicators = document.getElementById('slideIndicators');
+
+      heroImages.forEach((img, i) => {
+        const s = document.createElement('div');
+        s.className = 'hero-slide' + (i === 0 ? ' active' : '');
+        s.style.backgroundImage = `url('${img.url}')`;
+        container.appendChild(s);
+        slides.push(s);
+
+        const d = document.createElement('div');
+        d.className = 'slide-dot' + (i === 0 ? ' active' : '');
+        d.addEventListener('click', () => goToSlide(i));
+        indicators.appendChild(d);
+      });
+
+      setInterval(() => goToSlide((currentSlide + 1) % slides.length), 5000);
+    }
+
+    function goToSlide(n) {
+      slides[currentSlide].classList.remove('active');
+      document.querySelectorAll('.slide-dot')[currentSlide].classList.remove('active');
+      currentSlide = n;
+      slides[currentSlide].classList.add('active');
+      document.querySelectorAll('.slide-dot')[currentSlide].classList.add('active');
+    }
+
+    /* ─────────────────────────────
+       GALLERY DATA
+    ───────────────────────────── */
+    const galleryItems = [
+      { url: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80&auto=format', cat: 'portraits', label: 'Portrait' },
+      { url: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80&auto=format', cat: 'cars',     label: 'Automotive' },
+      { url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80&auto=format', cat: 'travel',   label: 'Travel' },
+      { url: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80&auto=format', cat: 'events',   label: 'Event' },
+      { url: 'https://images.unsplash.com/photo-1519500099198-fd81846b8f03?w=600&q=80&auto=format', cat: 'portraits',label: 'Portrait' },
+      { url: 'https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?w=600&q=80&auto=format', cat: 'cinematic',label: 'Cinematic' },
+      { url: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&auto=format', cat: 'cars',     label: 'Automotive' },
+      { url: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&q=80&auto=format', cat: 'travel',   label: 'Landscape' },
+      { url: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80&auto=format', cat: 'events',   label: 'Wedding' },
+      { url: 'https://images.unsplash.com/photo-1541532713592-79a0317b6b77?w=600&q=80&auto=format', cat: 'portraits',label: 'Portrait' },
+      { url: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80&auto=format', cat: 'cinematic',label: 'Cinematic' },
+      { url: 'https://images.unsplash.com/photo-1495555961986-4285a34cd73e?w=600&q=80&auto=format', cat: 'travel',   label: 'Street' },
+    ];
+
+    let activeFilter = 'all';
+    let lbIndex = 0;
+    let filteredItems = [...galleryItems];
+
+    function renderGallery(filter) {
+      activeFilter = filter;
+      filteredItems = filter === 'all' ? galleryItems : galleryItems.filter(i => i.cat === filter);
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = '';
+      filteredItems.forEach((item, idx) => {
+        const el = document.createElement('div');
+        el.className = 'gallery-item reveal';
+        el.innerHTML = `
+          <img src="${item.url}" alt="${item.label}" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="gallery-caption">${item.label}</span>
+          </div>`;
+        el.addEventListener('click', () => openLightbox(idx));
+        grid.appendChild(el);
+        setTimeout(() => el.classList.add('visible'), idx * 50);
+      });
+    }
+
+    // Filter buttons
+    document.getElementById('filters').addEventListener('click', e => {
+      if (!e.target.matches('.filter-btn')) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      renderGallery(e.target.dataset.filter);
+    });
+
+    /* ─────────────────────────────
+       LIGHTBOX
+    ───────────────────────────── */
+    function openLightbox(idx) {
+      lbIndex = idx;
+      document.getElementById('lb-img').src = filteredItems[idx].url.replace('w=600', 'w=1200');
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function lbNav(dir) {
+      lbIndex = (lbIndex + dir + filteredItems.length) % filteredItems.length;
+      document.getElementById('lb-img').src = filteredItems[lbIndex].url.replace('w=600', 'w=1200');
+    }
+    document.getElementById('lightbox').addEventListener('click', e => {
+      if (e.target === document.getElementById('lightbox')) closeLightbox();
+    });
+    document.addEventListener('keydown', e => {
+      if (document.getElementById('lightbox').classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft')  lbNav(-1);
+        if (e.key === 'ArrowRight') lbNav(1);
+      }
+    });
+
+    /* ─────────────────────────────
+       TESTIMONIALS
+    ───────────────────────────── */
+    const testimonials = [
+      { text: "Absolutely stunning shots from our car shoot. Every angle felt intentional, cinematic, alive. These aren't just photos — they're art.", author: "Jordan K.", role: "Car Enthusiast" },
+      { text: "Booked for our corporate event and were blown away. The energy of the room was captured perfectly. Highly professional throughout.", author: "Sarah M.", role: "Marketing Director" },
+      { text: "My portrait session was an experience in itself. The lighting, the direction, the final edits — everything was exceptional.", author: "Marcus T.", role: "Creative Professional" },
+      { text: "The travel series shot in the South Island was breathtaking. Every frame tells a story. We've had so many compliments on our campaign.", author: "Emma R.", role: "Brand Manager" },
+      { text: "Hired for our wedding and honestly couldn't be happier. Every candid, every posed shot — just beautiful. We'll treasure these forever.", author: "Liam & Priya", role: "Wedding Clients" },
+      { text: "Delivered commercial content that elevated our whole brand presence. The videos are getting incredible engagement. 10/10 would book again.", author: "Chris W.", role: "Startup Founder" },
+    ];
+
+    function buildTestimonials() {
+      const track = document.getElementById('testimonialsTrack');
+      const doubled = [...testimonials, ...testimonials];
+      doubled.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'testimonial-card';
+        card.innerHTML = `
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"${t.text}"</p>
+          <div class="testimonial-author">${t.author} — <span class="testimonial-role">${t.role}</span></div>`;
+        track.appendChild(card);
+      });
+    }
+
+    /* ─────────────────────────────
+       NAVBAR SCROLL
+    ───────────────────────────── */
+    const navbar = document.getElementById('navbar');
+    const floatBtn = document.getElementById('book-now-float');
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      navbar.classList.toggle('scrolled', y > 80);
+      floatBtn.classList.toggle('show', y > 400);
+    });
+
+    /* ─────────────────────────────
+       MOBILE NAV
+    ───────────────────────────── */
+    let mobileOpen = false;
+    function toggleMobile() {
+      mobileOpen = !mobileOpen;
+      document.getElementById('mobileNav').classList.toggle('open', mobileOpen);
+      document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    }
+    function closeMobile() {
+      mobileOpen = false;
+      document.getElementById('mobileNav').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ─────────────────────────────
+       SCROLL REVEAL
+    ───────────────────────────── */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+
+    function observeReveal() {
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    /* ─────────────────────────────
+       CONTACT FORM
+    ───────────────────────────── */
+    function submitForm(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+      // Simulate async send
+      setTimeout(() => {
+        document.getElementById('formSuccess').style.display = 'block';
+        btn.textContent = 'Sent ✓';
+        e.target.reset();
+      }, 1200);
+    }
+
+    /* ─────────────────────────────
+       INSTAGRAM GRAPH API
+       — swap in real token to activate
+    ───────────────────────────── */
+    async function fetchInstagramPosts() {
+      const ACCESS_TOKEN = 'YOUR_INSTAGRAM_ACCESS_TOKEN'; // ← Replace
+      const FIELDS = 'id,caption,media_type,media_url,thumbnail_url,permalink';
+      const URL = `https://graph.instagram.com/me/media?fields=${FIELDS}&access_token=${ACCESS_TOKEN}`;
+
+      try {
+        const res = await fetch(URL);
+        if (!res.ok) throw new Error('Instagram API error');
+        const data = await res.json();
+
+        // Map Instagram posts to gallery items format
+        const igItems = (data.data || [])
+          .filter(p => p.media_type === 'IMAGE' || p.media_type === 'CAROUSEL_ALBUM')
+          .map(p => ({
+            url:   p.media_url,
+            cat:   detectCategory(p.caption || ''),
+            label: 'Instagram'
+          }));
+
+        if (igItems.length > 0) {
+          // Replace demo items with live Instagram feed
+          galleryItems.splice(0, galleryItems.length, ...igItems);
+          renderGallery('all');
+          console.log(`✓ Loaded ${igItems.length} posts from Instagram`);
+        }
+      } catch (err) {
+        console.warn('Instagram API unavailable — using demo gallery', err);
+        // Falls through to demo gallery silently
+      }
+    }
+
+    function detectCategory(caption) {
+      const c = caption.toLowerCase();
+      if (c.includes('#car') || c.includes('#auto') || c.includes('#automotive')) return 'cars';
+      if (c.includes('#portrait') || c.includes('#people'))                        return 'portraits';
+      if (c.includes('#event') || c.includes('#wedding'))                          return 'events';
+      if (c.includes('#travel') || c.includes('#landscape'))                       return 'travel';
+      if (c.includes('#film') || c.includes('#cinematic'))                         return 'cinematic';
+      return 'cinematic';
+    }
+
+    /* ─────────────────────────────
+       INIT
+    ───────────────────────────── */
+    renderGallery('all');
+    buildTestimonials();
+    observeReveal();
+    fetchInstagramPosts(); // Will silently fall back to demo if no token
+  </script>
+</body>
+</html>
