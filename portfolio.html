@@ -969,16 +969,7 @@
         <!-- Populated by JS -->
       </div>
 
-      <div class="ig-notice reveal" style="margin-top:3rem">
-        <p>
-          <strong>📸 Instagram Auto-Sync:</strong> This gallery is ready for live Instagram integration.
-          To connect, set your <code>INSTAGRAM_ACCESS_TOKEN</code> and call the
-          <code>GET /me/media</code> endpoint from the Meta Graph API.
-          See the <strong>SETUP GUIDE</strong> included in the download for full step-by-step
-          instructions covering token generation, webhook refresh, CDN caching, and rate-limit fallback.
-        </p>
-      </div>
-    </div>
+      
   </section>
 
   <!-- ═══════════════════════════════════════════════
@@ -1479,7 +1470,7 @@
        — swap in real token to activate
     ───────────────────────────── */
     async function fetchInstagramPosts() {
-      const ACCESS_TOKEN = 'YOUR_INSTAGRAM_ACCESS_TOKEN'; // ← Replace
+      const ACCESS_TOKEN = 'IGAAOW1j9vJRFBZAGJ3NUFKZAi1sdUhKUWwxU010Szh4ejVXdDZAfSU9sd1NMY3lrbDZANQi0xYXFxVDh6bTJFX3I0UWEyMGhuRGhyRmZAfcjhxS3UwZA1VTQTNKMXN6Q0NmTWZArUWlJYktLLTk4S2loc0NQUjVDU2h6M21vRmdPdTloMAZDZD'; // ← Replace
       const FIELDS = 'id,caption,media_type,media_url,thumbnail_url,permalink';
       const URL = `https://graph.instagram.com/me/media?fields=${FIELDS}&access_token=${ACCESS_TOKEN}`;
 
